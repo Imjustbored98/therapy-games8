@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>لُعْبَةُ الأَصْوَات العَرَبِيَّة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --sky:    #4FC3F7;
+  --rose:   #F06292;
+  --sun:    #FFD54F;
+  --mint:   #69F0AE;
+  --grape:  #CE93D8;
+  --peach:  #FFAB76;
+  --navy:   #1A237E;
+  --white:  #FFFFFF;
+  --paper:  #FFFDE7;
+  --font:   'Tajawal', sans-serif;
+  --r:      22px;
+}
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: var(--font);
+  min-height: 100vh;
+  background: #F0F8FF;
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(79,195,247,.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 5%,  rgba(240,98,146,.14) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 90%, rgba(105,240,174,.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 65%, rgba(255,213,79,.13) 0%, transparent 40%);
+  display: flex; flex-direction: column; align-items: center;
+  overflow-x: hidden;
+}
+
+/* ── FLOATERS ── */
+.floater {
+  position: fixed; pointer-events: none; z-index: 0; opacity: .17;
+  animation: drift 8s ease-in-out infinite alternate;
+  font-size: clamp(1.1rem, 3.5vw, 1.8rem); user-select: none;
+}
+@keyframes drift {
+  from { transform: translateY(0) rotate(-8deg) scale(1); }
+  to   { transform: translateY(-22px) rotate(12deg) scale(1.1); }
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+.header {
+  width: 100%; position: relative; z-index: 10;
+  background: linear-gradient(110deg, #E91E63 0%, #FF9800 40%, #03A9F4 100%);
+  padding: clamp(10px,2.8vw,18px) 18px clamp(8px,2.2vw,14px);
+  text-align: center; box-shadow: 0 6px 28px rgba(0,0,0,.18);
+  border-bottom: 5px solid rgba(255,255,255,.55);
+}
+.header-row { font-size: clamp(.95rem,3vw,1.3rem); letter-spacing: 8px; margin-bottom: 3px; }
+.header h1  { font-size: clamp(1.4rem,5.5vw,2.3rem); font-weight: 900; color: #fff; text-shadow: 1px 3px 12px rgba(0,0,0,.22); }
+.header sub { font-size: clamp(.72rem,2.2vw,.92rem); color: rgba(255,255,255,.92); font-weight: 700; margin-top: 3px; display: block; }
+
+/* ═══════════════════════════════════════
+   SECTION PILL NAV
+═══════════════════════════════════════ */
+.sec-nav {
+  display: flex; flex-direction: row-reverse; justify-content: center;
+  flex-wrap: wrap; gap: clamp(4px,1.4vw,8px);
+  padding: clamp(7px,2vw,13px) 12px; width: 100%; position: relative; z-index: 10;
+}
+.sec-pill {
+  padding: clamp(6px,1.8vw,10px) clamp(10px,3vw,18px);
+  border-radius: 30px; border: 3px solid #fff; font-family: var(--font);
+  font-size: clamp(.68rem,2vw,.85rem); font-weight: 900; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12); transition: transform .18s, box-shadow .18s;
+  color: #fff;
+}
+.sec-pill:hover { transform: translateY(-2px) scale(1.07); }
+.sp1 { background: linear-gradient(135deg,#E91E63,#FF9800); }
+.sp2 { background: linear-gradient(135deg,#03A9F4,#00BCD4); }
+.sp3 { background: linear-gradient(135deg,#9C27B0,#E91E63); }
+.sp4 { background: linear-gradient(135deg,#FF9800,#FFEB3B); color: #333 !important; }
+.sp5 { background: linear-gradient(135deg,#4CAF50,#03A9F4); }
+.sp6 { background: linear-gradient(135deg,#FF5722,#9C27B0); }
+.sp7 { background: linear-gradient(135deg,#795548,#E91E63); }
+.sec-pill.active { transform: scale(1.15) !important; box-shadow: 0 5px 20px rgba(0,0,0,.28) !important; outline: 3px solid rgba(255,255,255,.6); }
+
+/* ═══════════════════════════════════════
+   MAIN CARD
+═══════════════════════════════════════ */
+.card {
+  width: min(98vw, 660px); background: var(--white); border-radius: 28px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.13); padding: clamp(14px,4vw,28px);
+  position: relative; z-index: 10; border: 4px solid rgba(255,255,255,.9);
+  margin-bottom: 14px;
+}
+
+/* ═══════════════════════════════════════
+   INTRO SCREEN
+═══════════════════════════════════════ */
+.intro { display: flex; flex-direction: column; align-items: center; gap: 17px; text-align: center; }
+.intro-icon { font-size: clamp(3.5rem,13vw,5.5rem); animation: popIn .7s cubic-bezier(.34,1.56,.64,1); }
+@keyframes popIn { from{transform:scale(0) rotate(-20deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
+.intro h2 { font-size: clamp(1.2rem,4.5vw,1.7rem); font-weight: 900; color: var(--navy); }
+.intro-rules {
+  background: linear-gradient(135deg,#E3F2FD,#FCE4EC);
+  border-radius: 20px; padding: clamp(13px,3.5vw,22px);
+  width: 100%; text-align: right; border: 2px solid rgba(255,255,255,.8);
+}
+.intro-rules p { font-size: clamp(.88rem,2.8vw,1.08rem); font-weight: 700; color: var(--navy); line-height: 2; }
+.intro-rules .hi { color: #E91E63; font-size: 1.1em; }
+.start-btn {
+  background: linear-gradient(135deg,#E91E63,#FF9800);
+  color: #fff; border: none; border-radius: 40px;
+  padding: clamp(12px,3.5vw,18px) clamp(34px,9vw,64px);
+  font-size: clamp(1rem,3.8vw,1.3rem); font-weight: 900; font-family: var(--font);
+  cursor: pointer; box-shadow: 0 6px 22px rgba(233,30,99,.4);
+  transition: transform .15s, box-shadow .15s;
+}
+.start-btn:hover  { transform: translateY(-3px) scale(1.05); }
+.start-btn:active { transform: scale(.96); }
+
+/* ═══════════════════════════════════════
+   GAME META
+═══════════════════════════════════════ */
+.meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; flex-wrap: wrap; gap: 6px; }
+.badge { border-radius: 22px; padding: 5px 15px; font-weight: 900; font-size: clamp(.78rem,2.3vw,.98rem); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.13); }
+.b-sec   { background: linear-gradient(135deg,#E91E63,#FF9800); }
+.b-score { background: linear-gradient(135deg,#03A9F4,#4CAF50); }
+.prog-wrap { background: #E0E0E0; border-radius: 30px; height: 11px; overflow: hidden; margin-bottom: 14px; }
+.prog-fill { height: 100%; border-radius: 30px; background: linear-gradient(90deg,#4CAF50,#FFD54F,#E91E63); transition: width .5s ease; }
+
+/* ═══════════════════════════════════════
+   PICTURE BOX
+═══════════════════════════════════════ */
+.pic-box {
+  background: linear-gradient(135deg,#FFFDE7,#E3F2FD);
+  border-radius: 20px; padding: clamp(14px,4vw,24px); text-align: center;
+  margin-bottom: 14px; border: 3px solid rgba(255,255,255,.8);
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.05);
+  font-size: clamp(4rem,18vw,7rem); line-height: 1;
+  animation: picSlide .4s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+}
+@keyframes picSlide { from{transform:scale(.8) translateY(8px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+
+/* BIG AUDIO BUTTON centred below picture */
+.play-word-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: clamp(11px,3.2vw,17px); margin-bottom: 16px;
+  background: linear-gradient(135deg,#E91E63,#FF9800);
+  border: none; border-radius: 18px; cursor: pointer; font-family: var(--font);
+  font-size: clamp(.95rem,3.3vw,1.2rem); font-weight: 900; color: #fff;
+  box-shadow: 0 5px 18px rgba(233,30,99,.38); transition: transform .15s, box-shadow .15s;
+}
+.play-word-btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,30,99,.5); }
+.play-word-btn:active { transform: scale(.95); }
+.play-word-btn.ringing { animation: pulseGlow .55s ease-in-out infinite alternate; }
+@keyframes pulseGlow {
+  from { box-shadow: 0 5px 18px rgba(233,30,99,.38); }
+  to   { box-shadow: 0 5px 32px rgba(233,30,99,.78), 0 0 0 8px rgba(233,30,99,.15); }
+}
+.spk-icon { font-size: 1.4em; line-height: 1; }
+
+/* ═══════════════════════════════════════
+   INSTRUCTION STRIP (section 7)
+═══════════════════════════════════════ */
+.instr-strip {
+  background: linear-gradient(135deg,#EDE7F6,#FFF3E0);
+  border-radius: 16px; padding: clamp(9px,2.5vw,15px) 16px;
+  margin-bottom: 14px; font-size: clamp(.9rem,3vw,1.1rem); font-weight: 700;
+  color: var(--navy); text-align: center; border: 2px solid rgba(255,255,255,.8);
+  display: none;
+}
+
+/* ═══════════════════════════════════════
+   ANSWER OPTIONS
+═══════════════════════════════════════ */
+.options-label {
+  font-size: clamp(.74rem,2.2vw,.88rem); color: #999; font-weight: 700;
+  text-align: center; margin-bottom: 8px;
+}
+.options-grid {
+  display: flex; flex-direction: row-reverse; justify-content: center;
+  gap: clamp(8px,2.8vw,18px); flex-wrap: wrap; margin-bottom: 16px;
+}
+
+/* For sections 1-6: single/double letter options — big & round */
+.opt-letter {
+  width: clamp(70px,20vw,100px); height: clamp(70px,20vw,100px);
+  border-radius: 50%; border: 4px solid #E0E0E0; background: #fff;
+  font-size: clamp(1.5rem,6vw,2.4rem); font-weight: 900; color: var(--navy);
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  transition: transform .15s, box-shadow .15s, border-color .15s, background .15s;
+  font-family: var(--font); display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.opt-letter:hover:not(:disabled) { transform: scale(1.12) translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.opt-letter:active:not(:disabled) { transform: scale(.93); }
+
+/* For section 7: word options — wide pill */
+.opt-word {
+  flex: 1; min-width: clamp(80px,26vw,130px); max-width: 150px;
+  padding: clamp(13px,3.8vw,20px) 10px; border-radius: 22px;
+  border: 4px solid #E0E0E0; background: #fff;
+  font-size: clamp(1.3rem,5vw,2rem); font-weight: 900; color: var(--navy);
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  transition: transform .15s, box-shadow .15s, border-color .15s, background .15s;
+  font-family: var(--font); text-align: center;
+}
+.opt-word:hover:not(:disabled) { transform: scale(1.07) translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.17); }
+.opt-word:active:not(:disabled) { transform: scale(.95); }
+
+/* Correct / wrong states (shared) */
+.hit-correct {
+  background: linear-gradient(135deg,#DCEDC8,#A5D6A7) !important;
+  border-color: #2E7D32 !important; color: #1B5E20 !important;
+  transform: scale(1.18) translateY(-4px) !important;
+  box-shadow: 0 0 0 5px rgba(46,125,50,.28), 0 10px 26px rgba(0,0,0,.15) !important;
+  animation: bounce .45s ease;
+}
+.hit-wrong {
+  background: linear-gradient(135deg,#FFEBEE,#FFCDD2) !important;
+  border-color: #C62828 !important; color: #B71C1C !important;
+  animation: shake .45s ease;
+}
+@keyframes bounce { 0%{transform:scale(1)} 55%{transform:scale(1.26) translateY(-6px)} 100%{transform:scale(1.18) translateY(-4px)} }
+@keyframes shake  { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+
+/* ═══════════════════════════════════════
+   FEEDBACK
+═══════════════════════════════════════ */
+.feedback {
+  min-height: 52px; border-radius: 16px; display: flex; align-items: center;
+  justify-content: center; font-size: clamp(1.05rem,3.8vw,1.35rem); font-weight: 900;
+  padding: 10px 18px; margin-bottom: 13px; text-align: center; transition: all .3s; border: 2px solid transparent;
+}
+.fb-idle    { background: transparent; color: transparent; }
+.fb-correct { background: linear-gradient(135deg,#E8F5E9,#C8E6C9); color: #1B5E20; border-color: #A5D6A7; }
+.fb-wrong   { background: linear-gradient(135deg,#FFEBEE,#FFCDD2); color: #B71C1C; border-color: #EF9A9A; }
+
+/* ═══════════════════════════════════════
+   NEXT BUTTON
+═══════════════════════════════════════ */
+.next-btn {
+  width: 100%; padding: clamp(11px,3.2vw,17px); border: none; border-radius: 22px;
+  background: linear-gradient(135deg,#03A9F4,#4CAF50);
+  color: #fff; font-family: var(--font); font-size: clamp(1rem,3.5vw,1.22rem); font-weight: 900;
+  cursor: pointer; box-shadow: 0 5px 18px rgba(3,169,244,.4); transition: transform .15s, box-shadow .15s;
+}
+.next-btn:hover:not(:disabled)  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(3,169,244,.5); }
+.next-btn:active:not(:disabled) { transform: translateY(0); }
+.next-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+/* ═══════════════════════════════════════
+   SECTION COMPLETE
+═══════════════════════════════════════ */
+.sec-done { display: none; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 10px 0; }
+.sec-done.show { display: flex; }
+.sd-trophy { font-size: clamp(3rem,12vw,5.5rem); animation: popIn .65s cubic-bezier(.34,1.56,.64,1); }
+.sd-title  { font-size: clamp(1.25rem,5vw,1.8rem); font-weight: 900; color: #E91E63; }
+.sd-stars  { font-size: clamp(1.6rem,5vw,2.2rem); letter-spacing: 5px; }
+.sd-score  { font-size: clamp(.88rem,2.8vw,1.08rem); font-weight: 700; color: #555; }
+.sd-btn {
+  background: linear-gradient(135deg,#E91E63,#FF9800);
+  color: #fff; border: none; border-radius: 40px;
+  padding: clamp(12px,3.5vw,17px) clamp(28px,8vw,56px);
+  font-size: clamp(.98rem,3.5vw,1.18rem); font-weight: 900; font-family: var(--font);
+  cursor: pointer; box-shadow: 0 5px 18px rgba(233,30,99,.42); transition: transform .15s;
+}
+.sd-btn:hover  { transform: translateY(-2px) scale(1.04); }
+.sd-btn:active { transform: scale(.96); }
+
+/* ═══════════════════════════════════════
+   GAME OVER
+═══════════════════════════════════════ */
+.gameover { display: none; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.gameover.show { display: flex; }
+
+/* ═══════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════ */
+.conf-host { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; }
+.confetto  { position: absolute; border-radius: 3px; animation: cfFall linear forwards; }
+@keyframes cfFall { 0%{transform:translateY(-10px) rotate(0deg);opacity:1} 85%{opacity:1} 100%{transform:translateY(105vh) rotate(800deg);opacity:0} }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.footer { padding: 10px 16px 20px; font-size: clamp(.72rem,2vw,.88rem); color: #9575CD; font-weight: 700; text-align: center; position: relative; z-index: 10; }
+
+@media (max-width: 360px) {
+  .opt-letter { width: 62px; height: 62px; font-size: 1.4rem; }
+  .opt-word   { font-size: 1.15rem; padding: 12px 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating background decorations -->
+<span class="floater" style="top:5%;right:2%;animation-delay:0s">🔊</span>
+<span class="floater" style="top:14%;left:3%;animation-delay:1.3s">🎵</span>
+<span class="floater" style="top:42%;right:1%;animation-delay:2.5s">⭐</span>
+<span class="floater" style="top:64%;left:2%;animation-delay:.8s">🌟</span>
+<span class="floater" style="top:83%;right:3%;animation-delay:2s">✨</span>
+<span class="floater" style="top:92%;left:4%;animation-delay:3.2s">🎶</span>
+
+<div class="conf-host" id="confHost"></div>
+
+<!-- ══════════ HEADER ══════════ -->
+<div class="header">
+  <div class="header-row">🔊 🎵 🔊 🎵 🔊</div>
+  <h1>لُعْبَةُ الأَصْوَاتِ العَرَبِيَّة</h1>
+  <sub>تَدَرَّبْ عَلَى الأَصْوَاتِ وَالمَقَاطِع</sub>
+</div>
+
+<!-- ══════════ SECTION NAV ══════════ -->
+<div class="sec-nav" id="secNav">
+  <button class="sec-pill sp1 active" data-s="0" onclick="jumpSection(0)">١ الصَّوْت الأَوَّل</button>
+  <button class="sec-pill sp2"        data-s="1" onclick="jumpSection(1)">٢ الصَّوْت الأَخِير</button>
+  <button class="sec-pill sp3"        data-s="2" onclick="jumpSection(2)">٣ حَذْف المَقْطَع الأَوَّل</button>
+  <button class="sec-pill sp4"        data-s="3" onclick="jumpSection(3)">٤ حَذْف المَقْطَع الأَخِير</button>
+  <button class="sec-pill sp5"        data-s="4" onclick="jumpSection(4)">٥ حَذْف الصَّوْت الأَوَّل</button>
+  <button class="sec-pill sp6"        data-s="5" onclick="jumpSection(5)">٦ حَذْف الصَّوْت الأَخِير</button>
+  <button class="sec-pill sp7"        data-s="6" onclick="jumpSection(6)">٧ تَبْدِيل الصَّوْت</button>
+</div>
+
+<!-- ══════════ MAIN CARD ══════════ -->
+<div class="card" id="mainCard">
+
+  <!-- INTRO SCREEN -->
+  <div class="intro" id="introScreen">
+    <div class="intro-icon">🎧</div>
+    <h2>مَرْحَبًا بِكَ فِي لُعْبَةِ الأَصْوَات!</h2>
+    <div class="intro-rules">
+      <p>👁️ اِنْظُرْ إِلَى الصُّورَة.</p>
+      <p>🔊 اِسْتَمِعْ جَيِّدًا إِلَى الكَلِمَة.</p>
+      <p>💡 ثُمَّ أَجِبْ عَنِ السُّؤَال.</p>
+      <p class="hi">⚠️ لَنْ نَرَى الكَلِمَاتِ مَكْتُوبَةً —<br>نَحْنُ نَتَدَرَّبُ عَلَى الأَصْوَات فَقَط!</p>
+      <p>✅ اِسْتَمِعْ جَيِّدًا وَاخْتَرِ الإِجَابَةَ الصَّحِيحَة.</p>
+    </div>
+    <button class="start-btn" onclick="startGame()">ابْدَأِ اللُّعْبَة 🚀</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" style="display:none">
+
+    <div class="meta-row">
+      <div class="badge b-sec"   id="secBadge">القِسْم ١</div>
+      <div class="badge b-score">⭐ <span id="scoreNum">0</span></div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+    <div id="qArea">
+      <!-- picture -->
+      <div class="pic-box" id="picBox">🖼️</div>
+
+      <!-- audio button -->
+      <button class="play-word-btn" id="playWordBtn" onclick="playWord()">
+        <span class="spk-icon">🔊</span>
+        <span>اِسْتَمِعْ إِلَى الكَلِمَة</span>
+      </button>
+
+      <!-- section 7 instruction strip -->
+      <div class="instr-strip" id="instrStrip"></div>
+
+      <!-- options -->
+      <div class="options-label">👇 اِخْتَرِ الإِجَابَةَ الصَّحِيحَة</div>
+      <div class="options-grid" id="optGrid"></div>
+
+      <!-- feedback -->
+      <div class="feedback fb-idle" id="feedbackBox"></div>
+
+      <!-- next -->
+      <button class="next-btn" id="nextBtn" onclick="nextQ()" disabled>السُّؤَالُ التَّالِي ◀</button>
+    </div>
+
+    <!-- Section complete -->
+    <div class="sec-done" id="secDone">
+      <div class="sd-trophy">🏆</div>
+      <div class="sd-title" id="sdTitle">أَحْسَنْتَ!</div>
+      <div class="sd-stars" id="sdStars"></div>
+      <div class="sd-score" id="sdScore"></div>
+      <button class="sd-btn" id="sdBtn" onclick="goNextSection()">القِسْمُ التَّالِي 🚀</button>
+    </div>
+
+    <!-- Game over -->
+    <div class="gameover" id="gameoverDiv">
+      <div style="font-size:clamp(3.5rem,13vw,6rem)">🎊</div>
+      <div style="font-size:clamp(1.4rem,5vw,2rem);font-weight:900;color:#E91E63">أَنْهَيْتَ جَمِيعَ الأَقْسَام!</div>
+      <div id="goStars" style="font-size:2rem;letter-spacing:5px"></div>
+      <div id="goScore" style="font-size:clamp(.92rem,3vw,1.12rem);font-weight:700;color:#444"></div>
+      <button class="sd-btn" onclick="restartAll()">اِلْعَبْ مِنَ البِدَاية 🔄</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">إِعْدَاد: آيَة أَبُو رَبِيع ✨</div>
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════════
+   FULL GAME DATA
+   NOTE: written words NEVER appear in UI — only used for TTS audio
+═══════════════════════════════════════════════════════════════ */
+const SECTIONS = [
+
+  /* ── SECTION 1: First Sound ── */
+  {
+    id: 1, slug: 'sec1',
+    name: 'القِسْم الأَوَّل: تَحْدِيدُ الصَّوْتِ الأَوَّل',
+    type: 'letter',        // options are single/short letter strings
+    instrFn: null,
+    questions: [
+      { pic:'💡', audio:'مِصْبَاح',  opts:['م','ص','ب'], correct:'م' },
+      { pic:'🧹', audio:'مِكْنَسَة', opts:['م','ك','ن'], correct:'م' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['ب','ر','ق'], correct:'ب' },
+      { pic:'🔑', audio:'مِفْتَاح',  opts:['م','ف','ت'], correct:'م' },
+      { pic:'☂️', audio:'مِظَلَّة',  opts:['م','ظ','ل'], correct:'م' },
+    ]
+  },
+
+  /* ── SECTION 2: Last Sound ── */
+  {
+    id: 2, slug: 'sec2',
+    name: 'القِسْم الثَّانِي: تَحْدِيدُ الصَّوْتِ الأَخِير',
+    type: 'letter',
+    instrFn: null,
+    questions: [
+      { pic:'💡', audio:'مِصْبَاح',  opts:['ح','ب','ص'], correct:'ح' },
+      { pic:'🔑', audio:'مِفْتَاح',  opts:['ح','ت','ف'], correct:'ح' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['ل','ق','ر'], correct:'ل' },
+      { pic:'🐴', audio:'حِصَان',    opts:['ن','ص','ح'], correct:'ن' },
+      { pic:'🫒', audio:'زَيْتُون',  opts:['ن','ت','ز'], correct:'ن' },
+    ]
+  },
+
+  /* ── SECTION 3: Delete FIRST syllable ── */
+  {
+    id: 3, slug: 'sec3',
+    name: 'القِسْم الثَّالِث: احْذِفِ المَقْطَعَ الأَوَّل',
+    type: 'syllable',
+    instrFn: null,
+    questions: [
+      { pic:'🚂', audio:'قِطَار',    opts:['طَار','قِط','ار'],    correct:'طَار' },
+      { pic:'📖', audio:'كِتَاب',    opts:['تَاب','كِت','اب'],    correct:'تَاب' },
+      { pic:'🏫', audio:'مَدْرَسَة', opts:['رَسَة','مَد','رَة'],  correct:'رَسَة' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['تُقَال','بُر','قَال'],correct:'تُقَال' },
+      { pic:'🧹', audio:'مِكْنَسَة', opts:['نَسَة','مِك','سَة'],  correct:'نَسَة' },
+    ]
+  },
+
+  /* ── SECTION 4: Delete LAST syllable ── */
+  {
+    id: 4, slug: 'sec4',
+    name: 'القِسْم الرَّابِع: احْذِفِ المَقْطَعَ الأَخِير',
+    type: 'syllable',
+    instrFn: null,
+    questions: [
+      { pic:'🚂', audio:'قِطَار',    opts:['قِ','طَار','قِط'],    correct:'قِ' },
+      { pic:'📖', audio:'كِتَاب',    opts:['كِ','تَاب','كِت'],    correct:'كِ' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['بُرْت','قَال','بُر'],  correct:'بُرْت' },
+      { pic:'🧹', audio:'مِكْنَسَة', opts:['مِكْن','سَة','مِك'],   correct:'مِكْن' },
+    ]
+  },
+
+  /* ── SECTION 5: Delete FIRST sound ── */
+  {
+    id: 5, slug: 'sec5',
+    name: 'القِسْم الخَامِس: احْذِفِ الصَّوْتَ الأَوَّل',
+    type: 'syllable',
+    instrFn: null,
+    questions: [
+      { pic:'💡', audio:'مِصْبَاح',  opts:['صْبَاح','مِص','بَاح'],  correct:'صْبَاح' },
+      { pic:'🔑', audio:'مِفْتَاح',  opts:['فْتَاح','مِف','تَاح'],  correct:'فْتَاح' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['رْتُقَال','بُر','تُقَال'],correct:'رْتُقَال' },
+      { pic:'🫒', audio:'زَيْتُون',  opts:['يْتُون','زَي','تُون'],  correct:'يْتُون' },
+    ]
+  },
+
+  /* ── SECTION 6: Delete LAST sound ── */
+  {
+    id: 6, slug: 'sec6',
+    name: 'القِسْم السَّادِس: احْذِفِ الصَّوْتَ الأَخِير',
+    type: 'syllable',
+    instrFn: null,
+    questions: [
+      { pic:'💡', audio:'مِصْبَاح',  opts:['مِصْبَا','مِص','بَاح'],  correct:'مِصْبَا' },
+      { pic:'🔑', audio:'مِفْتَاح',  opts:['مِفْتَا','مِف','فَتَاح'], correct:'مِفْتَا' },
+      { pic:'🫒', audio:'زَيْتُون',  opts:['زَيْتُو','زَي','تُون'],  correct:'زَيْتُو' },
+      { pic:'🍊', audio:'بُرْتُقَال',opts:['بُرْتُقَا','بُر','قَال'], correct:'بُرْتُقَا' },
+    ]
+  },
+
+  /* ── SECTION 7: Sound Substitution ── */
+  {
+    id: 7, slug: 'sec7',
+    name: 'القِسْم السَّابِع: تَبْدِيلُ الصَّوْت',
+    type: 'word',           // options are full written words (visible)
+    instrFn: (q) => q.instr,
+    questions: [
+      { pic:'🌙', audio:'قَمَر', instr:'بَدِّلِ الصَّوْتَ الأَوَّلَ (ق) بِالصَّوْتِ (س)', opts:['سَمَر','قَمَر','ثَمَر'], correct:'سَمَر' },
+      { pic:'🏠', audio:'بَيْت', instr:'بَدِّلِ الصَّوْتَ الأَوَّلَ (ب) بِالصَّوْتِ (ز)', opts:['زَيْت','بَيْت','تُوت'],  correct:'زَيْت' },
+      { pic:'💫', audio:'نُور',  instr:'بَدِّلِ الصَّوْتَ الأَوَّلَ (ن) بِالصَّوْتِ (س)', opts:['سُور','نُور','ثَوْر'],  correct:'سُور' },
+      { pic:'🏡', audio:'دَار',  instr:'بَدِّلِ الصَّوْتَ الأَوَّلَ (د) بِالصَّوْتِ (ن)', opts:['نَار','دَار','بَار'],  correct:'نَار' },
+    ]
+  },
+
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════════ */
+let secIdx   = 0;
+let qIdx     = 0;
+let score    = 0;
+let total    = 0;
+let answered = false;
+let gameOn   = false;
+let currentQ = null;
+
+const CORRECT_MSGS = ['أَحْسَنْتَ! ⭐','مُمْتَاز! 🌟','رَائِع! 🎉','عَظِيم! ✨','بَرَاوُو! 🏆','صَحِيح! ⭐'];
+const WRONG_MSGS   = ['حَاوِلْ مَرَّةً أُخْرَى 💪','فَكِّرْ جَيِّدًا 🤔','لَا بَأْسَ، جَرِّبْ ثَانِيَة 😊'];
+
+const rand = a => a[Math.floor(Math.random()*a.length)];
+
+/* ═══════════════════════════════════════════════════════════════
+   SPEECH
+═══════════════════════════════════════════════════════════════ */
+function speak(text, rate=0.78, pitch=1.1, onEnd=null) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA'; u.rate = rate; u.pitch = pitch;
+  if (onEnd) u.onend = onEnd;
+  setTimeout(() => window.speechSynthesis.speak(u), 80);
+}
+
+function playWord() {
+  if (!currentQ) return;
+  const btn = document.getElementById('playWordBtn');
+  btn.classList.add('ringing');
+  speak(currentQ.audio, 0.72, 1.1, () => btn.classList.remove('ringing'));
+  // Animate picture
+  const pb = document.getElementById('picBox');
+  pb.style.animation = 'none';
+  requestAnimationFrame(() => { pb.style.animation = ''; pb.style.animation = 'picSlide .4s ease'; });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════════════════ */
+function renderQ() {
+  const sec = SECTIONS[secIdx];
+  const q   = sec.questions[qIdx];
+  currentQ  = q;
+  answered  = false;
+
+  /* badges / progress */
+  document.getElementById('secBadge').textContent = sec.name.split(':')[0];
+  const pct = (qIdx / sec.questions.length) * 100;
+  document.getElementById('progFill').style.width = pct + '%';
+
+  /* picture — emoji only, NO written word */
+  document.getElementById('picBox').textContent = q.pic;
+
+  /* instruction strip (section 7 only) */
+  const strip = document.getElementById('instrStrip');
+  if (sec.instrFn && q.instr) {
+    strip.style.display = '';
+    strip.textContent   = q.instr;
+  } else {
+    strip.style.display = 'none';
+  }
+
+  /* feedback / next reset */
+  const fb = document.getElementById('feedbackBox');
+  fb.className  = 'feedback fb-idle'; fb.textContent = '';
+  document.getElementById('nextBtn').disabled = true;
+
+  /* build option buttons */
+  const grid = document.getElementById('optGrid');
+  grid.innerHTML = '';
+  const isWord = sec.type === 'word';
+  q.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = isWord ? 'opt-word' : 'opt-letter';
+    /* For sections 1-6 the option text appears (letters / syllables are shown).
+       ONLY the full target word is never shown — we speak it via audio. */
+    btn.textContent = opt;
+    btn.addEventListener('click', () => handleAnswer(btn, opt, q.correct));
+    grid.appendChild(btn);
+  });
+
+  /* auto-play word after 600ms */
+  setTimeout(playWord, 650);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANSWER
+═══════════════════════════════════════════════════════════════ */
+function handleAnswer(btn, chosen, correct) {
+  if (answered) return;
+  answered = true;
+  total++;
+  const ok = chosen === correct;
+  if (ok) { score++; btn.classList.add('hit-correct'); confetti(40); speak(rand(CORRECT_MSGS), .85, 1.3); }
+  else {
+    btn.classList.add('hit-wrong');
+    /* highlight correct */
+    document.querySelectorAll('.opt-letter, .opt-word').forEach(b => { if (b.textContent === correct) b.classList.add('hit-correct'); });
+    speak(rand(WRONG_MSGS), .85, 1.2);
+  }
+  document.getElementById('scoreNum').textContent = score;
+  showFeedback(ok);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function showFeedback(ok) {
+  const el = document.getElementById('feedbackBox');
+  el.className  = 'feedback ' + (ok ? 'fb-correct' : 'fb-wrong');
+  el.textContent = ok ? rand(CORRECT_MSGS) : rand(WRONG_MSGS);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════════ */
+function nextQ() {
+  qIdx++;
+  const sec = SECTIONS[secIdx];
+  if (qIdx >= sec.questions.length) showSecDone();
+  else renderQ();
+}
+
+function showSecDone() {
+  document.getElementById('qArea').style.display  = 'none';
+  const sd = document.getElementById('secDone');
+  sd.classList.add('show');
+  const sec   = SECTIONS[secIdx];
+  const stars = Math.max(1, Math.min(5, Math.round(score/Math.max(total,1)*5)));
+  document.getElementById('sdTitle').textContent = 'أَحْسَنْتَ! أَتْمَمْتَ ' + sec.name.split(':')[0];
+  document.getElementById('sdStars').textContent = '⭐'.repeat(stars);
+  document.getElementById('sdScore').textContent = 'نُقَاطُكَ: ' + score + ' مِنْ ' + total;
+  confetti(75);
+  speak('أحسنت، لقد أتممت القسم', .85, 1.3);
+
+  const btn = document.getElementById('sdBtn');
+  if (secIdx === SECTIONS.length - 1) {
+    btn.textContent = 'شَاهِدِ النَّتِيجَة النِّهَائِيَة 🎊';
+    btn.onclick = showGameover;
+  } else {
+    btn.textContent = 'القِسْمُ التَّالِي 🚀';
+    btn.onclick = goNextSection;
+  }
+  updatePills();
+}
+
+function goNextSection() {
+  secIdx++;
+  qIdx = 0;
+  resetSectionUI();
+  renderQ();
+}
+
+function jumpSection(idx) {
+  if (!gameOn) return;
+  secIdx = idx; qIdx = 0;
+  document.getElementById('secDone').classList.remove('show');
+  document.getElementById('gameoverDiv').classList.remove('show');
+  document.getElementById('qArea').style.display = '';
+  updatePills();
+  renderQ();
+}
+
+function showGameover() {
+  document.getElementById('secDone').classList.remove('show');
+  const go = document.getElementById('gameoverDiv');
+  go.classList.add('show');
+  document.getElementById('qArea').style.display = 'none';
+  const stars = Math.max(1, Math.min(5, Math.round(score/Math.max(total,1)*5)));
+  document.getElementById('goStars').textContent = '⭐'.repeat(stars);
+  document.getElementById('goScore').textContent = 'مَجْمُوعُ نُقَاطِكَ: ' + score + ' مِنْ ' + total;
+  confetti(110);
+  speak('مبروك، لقد أتممت جميع الأقسام', .8, 1.3);
+}
+
+function restartAll() {
+  secIdx = 0; qIdx = 0; score = 0; total = 0;
+  document.getElementById('gameoverDiv').classList.remove('show');
+  document.getElementById('scoreNum').textContent = '0';
+  resetSectionUI();
+  updatePills();
+  renderQ();
+}
+
+function resetSectionUI() {
+  document.getElementById('secDone').classList.remove('show');
+  document.getElementById('gameoverDiv').classList.remove('show');
+  document.getElementById('qArea').style.display = '';
+}
+
+function updatePills() {
+  document.querySelectorAll('.sec-pill').forEach((p, i) => {
+    p.classList.toggle('active', i === secIdx);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   START
+═══════════════════════════════════════════════════════════════ */
+function startGame() {
+  gameOn = true;
+  document.getElementById('introScreen').style.display = 'none';
+  document.getElementById('gameScreen').style.display  = '';
+  updatePills();
+  renderQ();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════════════════ */
+function confetti(n=38) {
+  const host   = document.getElementById('confHost');
+  const colors = ['#E91E63','#FF9800','#03A9F4','#4CAF50','#CE93D8','#FFD54F','#FF5722'];
+  for (let i=0;i<n;i++) {
+    const el = document.createElement('div');
+    el.className = 'confetto';
+    const sz = 7 + Math.random()*11;
+    el.style.cssText = [
+      `left:${Math.random()*100}%`,
+      `width:${sz}px`,`height:${sz}px`,
+      `background:${colors[Math.floor(Math.random()*colors.length)]}`,
+      `border-radius:${Math.random()<.45?'50%':'4px'}`,
+      `animation-duration:${1.3+Math.random()*2.2}s`,
+      `animation-delay:${Math.random()*.7}s`,
+    ].join(';');
+    host.appendChild(el);
+    setTimeout(()=>el.remove(),4500);
+  }
+}
+</script>
+</body>
+</html>
